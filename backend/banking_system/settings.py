@@ -41,7 +41,13 @@ if not DEBUG and (len(SECRET_KEY) < 32 or 'change-me' in SECRET_KEY):
     raise ImproperlyConfigured('Set a strong, unique SECRET_KEY (32+ characters) in the environment when DEBUG=False.')
 SECRET_KEY = SECRET_KEY or 'dev-only-change-me-in-production'
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+ALLOWED_HOSTS = os.environ.get(
+    'ALLOWED_HOSTS',
+    '127.0.0.1,localhost,.vercel.app'
+).split(',')
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+]
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
